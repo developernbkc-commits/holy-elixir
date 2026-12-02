@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const body = subject + '\n' + details.join('\n') + '\n\n' + fields.get('message');
       const destination = channel === 'whatsapp'
         ? 'https://wa.me/919829230735?text=' + encodeURIComponent(body)
-        : 'mailto:Info@holy-elixir.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details.join('\n') + '\n\n' + fields.get('message'));
+        : 'mailto:Info@holy-elixir.com?cc=vivek%40holy-elixir.com&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details.join('\n') + '\n\n' + fields.get('message'));
       const submit = form.querySelector('button[type="submit"]');
       let saved = false;
       submit.disabled = true;
