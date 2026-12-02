@@ -167,7 +167,7 @@
 <div>
 <p class="eyebrow">Your enquiry</p>
 <h2>Tell us what<br>you have in mind.</h2>
-<p>Send your enquiry securely using the form, or prepare an email to send from your email app.</p>
+<p>Send your enquiry and then review the prepared message in your chosen app.</p>
 <form class="contact-form" name="holy-elixir-enquiries" data-netlify="true" aria-describedby="enquiry-privacy" action="/" method="post">
 <input type="hidden" name="form-name" value="holy-elixir-enquiries">
 <div class="form-row">
@@ -201,13 +201,20 @@
 <option value="business">Business supply</option>
 <option value="other">Something else</option>
 </select>
+<label for="contact-method">How would you like to send your message?</label>
+<select id="contact-method" name="contact-method" required>
+<option value="">Choose email or WhatsApp</option>
+<option value="email">Email</option>
+<option value="whatsapp">WhatsApp</option>
+</select>
 <label for="message">Your message</label>
 <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Product, expected quantity, preferred date, or the details you’d like to know…" required>
 </textarea>
-<p class="form-note" id="enquiry-privacy">Holy Elixir stores the details you submit to respond to your enquiry. You can also choose to prepare an email instead. <a href="privacy.html">Privacy notice</a>.</p>
-<button class="button" type="submit">Send enquiry</button> <button class="button" type="button" id="prepare-email" hidden>Prepare my email</button>
+<p class="form-note" id="enquiry-privacy">Holy Elixir stores the details you submit to respond to your enquiry. Your chosen app will open a message for you to review and send. <a href="privacy.html">Privacy notice</a>.</p>
+<button class="button" type="submit" disabled>Send enquiry</button>
 <p id="form-status" role="status">
 </p>
+<a id="open-message" target="_blank" rel="noopener noreferrer" hidden>Open message draft</a>
 <noscript>
 <p>JavaScript is off. Please email the details above directly to <a href="mailto:Info@holy-elixir.com">Info@holy-elixir.com</a>.</p>
 </noscript>

@@ -159,43 +159,54 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const form = document.querySelector('.contact-form');
   if (form) {
-    const interest = form.querySelector('select');
+    const interest = form.querySelector('#interest');
     const preferred = new URLSearchParams(window.location.search).get('interest');
     if (Array.from(interest.options).some(o => o.value === preferred)) interest.value = preferred;
     const status = document.getElementById('form-status');
-    const emailButton = document.getElementById('prepare-email');
-    emailButton.hidden = false;
-    emailButton.addEventListener('click', function () {
+    const retryLink = document.getElementById('open-message');
+    form.querySelector('button[type="submit"]').disabled = false;
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
       if (!form.reportValidity()) return;
       const fields = new FormData(form);
+      const channel = fields.get('contact-method');
       const subject = 'Holy Elixir enquiry: ' + interest.options[interest.selectedIndex].text;
       const details = ['Name: ' + fields.get('name'), 'Email: ' + fields.get('email')];
       const phone = fields.get('phone').trim();
       const city = fields.get('city').trim();
       if (phone) details.push('Phone: ' + phone);
       if (city) details.push('City / postcode: ' + city);
-      const body = details.join('\n') + '\n\n' + fields.get('message');
-      window.location.href = 'mailto:Info@holy-elixir.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Review and send the draft in your email app. This email option does not save the enquiry on the website.';
-    });
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+      const body = subject + '\n' + details.join('\n') + '\n\n' + fields.get('message');
+      const destination = channel === 'whatsapp'
+        ? 'https://wa.me/919829230735?text=' + encodeURIComponent(body)
+        : 'mailto:Info@holy-elixir.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(details.join('\n') + '\n\n' + fields.get('message'));
       const submit = form.querySelector('button[type="submit"]');
+      let saved = false;
       submit.disabled = true;
+      retryLink.hidden = true;
       status.textContent = 'Sending your enquiry…';
       try {
         const response = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString()
+          body: new URLSearchParams(fields).toString()
         });
         if (!response.ok) throw new Error('Submission failed');
-        status.textContent = 'Thank you. Your enquiry has been received. You can also prepare an email using the button above.';
+        saved = true;
+        retryLink.href = destination;
+        retryLink.textContent = channel === 'whatsapp' ? 'Open WhatsApp draft' : 'Open email draft';
+        retryLink.hidden = false;
+        status.textContent = 'Your enquiry has been saved. Review and send the draft in your chosen app. If it did not open, use the link below.';
+        try {
+          if (channel === 'whatsapp') window.open(destination, '_blank', 'noopener,noreferrer');
+          else window.location.href = destination;
+        } catch (error) {
+          // The saved enquiry remains valid; the visible link lets the visitor retry.
+        }
       } catch (error) {
-        status.textContent = 'We could not send your enquiry. Please try again or use Prepare my email.';
+        status.textContent = 'We could not save your enquiry. Please try again or contact us directly using the details below.';
       } finally {
-        submit.disabled = false;
+        submit.disabled = saved;
       }
     });
   }
