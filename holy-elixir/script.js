@@ -162,8 +162,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const interest = form.querySelector('select');
     const preferred = new URLSearchParams(window.location.search).get('interest');
     if (Array.from(interest.options).some(o => o.value === preferred)) interest.value = preferred;
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
+    const status = document.getElementById('form-status');
+    const emailButton = document.getElementById('prepare-email');
+    emailButton.hidden = false;
+    emailButton.addEventListener('click', function () {
       if (!form.reportValidity()) return;
       const fields = new FormData(form);
       const subject = 'Holy Elixir enquiry: ' + interest.options[interest.selectedIndex].text;
@@ -174,7 +176,27 @@ document.addEventListener('DOMContentLoaded', function () {
       if (city) details.push('City / postcode: ' + city);
       const body = details.join('\n') + '\n\n' + fields.get('message');
       window.location.href = 'mailto:Info@holy-elixir.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      document.getElementById('form-status').textContent = 'Review and send the draft in your email app. If it did not open, email Info@holy-elixir.com directly.';
+      status.textContent = 'Review and send the draft in your email app. This email option does not save the enquiry on the website.';
+    });
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      status.textContent = 'Sending your enquiry…';
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        status.textContent = 'Thank you. Your enquiry has been received. You can also prepare an email using the button above.';
+      } catch (error) {
+        status.textContent = 'We could not send your enquiry. Please try again or use Prepare my email.';
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
   document.getElementById('year').textContent = new Date().getFullYear();

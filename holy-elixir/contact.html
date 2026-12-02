@@ -167,8 +167,9 @@
 <div>
 <p class="eyebrow">Your enquiry</p>
 <h2>Tell us what<br>you have in mind.</h2>
-<p>Prepare an email below, then review and send it in your email app.</p>
-<form class="contact-form" aria-describedby="enquiry-privacy" action="mailto:Info@holy-elixir.com" method="get">
+<p>Send your enquiry securely using the form, or prepare an email to send from your email app.</p>
+<form class="contact-form" name="holy-elixir-enquiries" data-netlify="true" aria-describedby="enquiry-privacy" action="/" method="post">
+<input type="hidden" name="form-name" value="holy-elixir-enquiries">
 <div class="form-row">
 <div>
 <label for="name">Your name</label>
@@ -203,9 +204,8 @@
 <label for="message">Your message</label>
 <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Product, expected quantity, preferred date, or the details you’d like to know…" required>
 </textarea>
-<p class="form-note" id="enquiry-privacy">Holy Elixir uses the details you send by email to respond to your enquiry. <a href="privacy.html">Privacy notice</a>.</p>
-<button class="button" type="submit">Prepare my email <span aria-hidden="true">↗</span>
-</button>
+<p class="form-note" id="enquiry-privacy">Holy Elixir stores the details you submit to respond to your enquiry. You can also choose to prepare an email instead. <a href="privacy.html">Privacy notice</a>.</p>
+<button class="button" type="submit">Send enquiry</button> <button class="button" type="button" id="prepare-email" hidden>Prepare my email</button>
 <p id="form-status" role="status">
 </p>
 <noscript>
