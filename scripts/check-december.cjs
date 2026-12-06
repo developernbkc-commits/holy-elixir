@@ -46,10 +46,20 @@ function site(options = {}) {
     setAttribute(name, value) { attributes.set(name, value); }
   };
   const decorations = [motion, { hidden: true }, { hidden: true }, { hidden: true }];
-  const paint = { clears: 0, arcs: 0 };
+  const paint = { clears: 0, arcs: 0, fills: 0, paths: [] };
+  let pen = null;
+  let segments = [];
   const context = {
-    setTransform() {}, clearRect() { paint.clears++; }, beginPath() {},
-    arc() { paint.arcs++; }, fill() {}, moveTo() {}, lineTo() {}, stroke() {}
+    setTransform() {}, clearRect() { paint.clears++; },
+    beginPath() { pen = null; segments = []; },
+    arc() { paint.arcs++; }, fill() { paint.fills++; },
+    moveTo(x, y) { pen = [x, y]; },
+    lineTo(x, y) {
+      assert.ok(pen, 'Each snowflake segment must begin at an explicit position');
+      segments.push({ from: pen, to: [x, y] });
+      pen = [x, y];
+    },
+    stroke() { paint.paths.push(segments.slice()); }
   };
   const canvas = {
     width: 0, height: 0,
@@ -138,7 +148,21 @@ assert.ok(active.decorations.every(element => !element.hidden));
 assert.equal(active.attributes.get('aria-label'), 'Pause seasonal motion');
 assert.equal(active.canvas.width, 2240, 'Canvas resolution is capped on high-DPI screens');
 active.frame(100);
-assert.ok(active.paint.arcs > 0, 'Active snowfall should paint visible particles');
+assert.equal(active.paint.paths.length, 52, 'A desktop frame draws one stroked shape for each snowflake');
+assert.equal(active.paint.arcs, 0, 'Snowflakes must have branches rather than circular dots');
+assert.equal(active.paint.fills, 0, 'Snowflakes use fine linework rather than filled particles');
+for (const segments of active.paint.paths) {
+  assert.ok(segments.length >= 18, 'Each snowflake needs six arms and a pair of branches on every arm');
+  assert.ok(segments.every(segment => [...segment.from, ...segment.to].every(Number.isFinite)), 'All snowflake coordinates must be finite');
+  const centre = segments[0].from;
+  const arms = segments.filter(segment => Math.hypot(segment.from[0] - centre[0], segment.from[1] - centre[1]) < 1e-8);
+  assert.equal(arms.length, 6, 'Six rays must originate at the same snowflake centre');
+  const angles = arms.map(segment => Math.atan2(segment.to[1] - centre[1], segment.to[0] - centre[0])).sort((a, b) => a - b);
+  for (let i = 0; i < angles.length; i++) {
+    const gap = (angles[(i + 1) % angles.length] - angles[i] + Math.PI * 2) % (Math.PI * 2);
+    assert.ok(Math.abs(gap - Math.PI / 3) < 1e-8, 'The six snowflake arms should be evenly spaced');
+  }
+}
 assert.equal(active.rafs.size, 1);
 active.motion.emit('click');
 assert.equal(active.root.dataset.decemberPlaying, 'false', 'Pause must stop CSS motion as well as canvas');

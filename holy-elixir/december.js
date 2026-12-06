@@ -36,10 +36,12 @@
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: .7 + Math.random() * 2,
+      radius: 3 + Math.random() * 3,
       speed: 13 + Math.random() * 20,
       drift: (Math.random() - .5) * 8,
       phase: Math.random() * Math.PI * 2,
+      rotation: Math.random() * Math.PI / 3,
+      spin: (Math.random() - .5) * .16,
       tint: Math.random(),
       opacity: .22 + Math.random() * .28
     }));
@@ -56,22 +58,28 @@
       flakes.forEach(flake => {
         flake.y += flake.speed * delta;
         flake.x += (flake.drift + Math.sin(time / 3500 + flake.phase) * 7) * delta;
+        flake.rotation += flake.spin * delta;
         if (flake.y > height + 8) { flake.y = -8; flake.x = Math.random() * width; }
         if (flake.x < -8) flake.x = width + 8;
         if (flake.x > width + 8) flake.x = -8;
         const colour = flake.tint < .78 ? '112,151,143' : '188,151,94';
-        context.fillStyle = `rgba(${colour},${flake.opacity})`;
+        context.strokeStyle = `rgba(${colour},${flake.opacity})`;
+        context.lineWidth = .55 + flake.radius * .075;
+        context.lineCap = 'round';
         context.beginPath();
-        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        context.fill();
-        if (flake.radius > 2.25) {
-          context.strokeStyle = `rgba(${colour},${flake.opacity * .6})`;
-          context.lineWidth = .65;
-          context.beginPath();
-          context.moveTo(flake.x - 4, flake.y); context.lineTo(flake.x + 4, flake.y);
-          context.moveTo(flake.x, flake.y - 4); context.lineTo(flake.x, flake.y + 4);
-          context.stroke();
+        for (let arm = 0; arm < 6; arm++) {
+          const angle = flake.rotation + arm * Math.PI / 3;
+          const jointX = flake.x + Math.cos(angle) * flake.radius * .56;
+          const jointY = flake.y + Math.sin(angle) * flake.radius * .56;
+          context.moveTo(flake.x, flake.y);
+          context.lineTo(flake.x + Math.cos(angle) * flake.radius, flake.y + Math.sin(angle) * flake.radius);
+          for (const side of [-1, 1]) {
+            const branch = angle + side * Math.PI / 3;
+            context.moveTo(jointX, jointY);
+            context.lineTo(jointX + Math.cos(branch) * flake.radius * .34, jointY + Math.sin(branch) * flake.radius * .34);
+          }
         }
+        context.stroke();
       });
     }
     frame = window.requestAnimationFrame(paint);
