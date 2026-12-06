@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="signature.css">
 <link rel="stylesheet" href="product-surfaces.css">
 <link rel="stylesheet" href="product-hero.css">
+<link rel="stylesheet" href="december.css">
 <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Zubrex Black Drink | Holy Elixir">
 <meta property="og:description" content="Discover Zubrex Black Drink: a distinctive non-carbonated water-based beverage in a signature black-and-gold 500 ml pack. A considered way to serve, share and savour the moment.">
@@ -154,6 +155,8 @@
 <main id="main-content" tabindex="-1">
 <section class="zubrex-product" aria-labelledby="zubrex-product-title">
   <div class="zubrex-product__stage">
+<div class="december-hero-decoration" data-december aria-hidden="true" hidden>
+</div>
     <div class="zubrex-product__copy">
       <p class="zubrex-product__kicker">Zubrex by Holy Elixir</p>
       <h1 id="zubrex-product-title">Meet <em>Black Drink.</em>
@@ -200,6 +203,28 @@
 </a>
       </figcaption>
     </figure>
+  </div>
+</section>
+<section class="december-edition wrap" data-december hidden aria-labelledby="december-title">
+  <div class="december-edition__copy">
+    <p class="eyebrow">The December edit</p>
+    <h2 id="december-title">Make room for<br>
+<em>good company.</em>
+</h2>
+    <p>A little sparkle. A distinctive pour. Make the season your own.</p>
+    <a class="december-edition__link" href="serving-guide.html">Set the scene</a>
+  </div>
+  <div class="december-edition__art" aria-hidden="true">
+    <span class="december-orbit">
+</span>
+    <span class="december-orb december-orb--jade">
+</span>
+    <span class="december-orb december-orb--berry">
+</span>
+    <span class="december-orb december-orb--pearl">
+</span>
+    <span class="december-spark">
+</span>
   </div>
 </section>
 <nav class="signature-jumps" aria-label="On this page">
@@ -483,6 +508,16 @@
 </p>
 </div>
 </footer>
+<div class="december-atmosphere" data-december aria-hidden="true" hidden>
+  <div class="december-glow">
+</div>
+  <canvas class="december-snow">
+</canvas>
+</div>
+<button class="december-motion" data-december type="button" aria-label="Pause seasonal motion" hidden>
+  <span class="december-motion__icon" aria-hidden="true">Ⅱ</span>
+  <span data-december-label>Pause seasonal motion</span>
+</button>
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
 <form method="dialog">
 <button class="dialog-close" aria-label="Close search">Close ×</button>
@@ -499,6 +534,8 @@
 <script src="assets/page-index.js" defer>
 </script>
 <script src="script.js" defer>
+</script>
+<script src="december.js" defer>
 </script>
 </body>
 </html>

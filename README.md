@@ -23,3 +23,5 @@ Edit shared rendering and information pages in `scripts/build-pages.py`, Black D
 The branch named `staging` is connected to production at https://holy-elixir.com/. Review changes on a separate preview branch and publish them only with explicit user approval. See `docs/brand-assets.md` for the Samvida Labs footer logo and Zubrex favicon provenance.
 
 For the local seasonal build and poster replacement, see `docs/diwali-preview.md`.
+
+The December 2026 layer uses local CSS artwork and canvas snowfall, with a visitor pause control and reduced-motion support. It automatically stops at midnight on 1 January 2027 in India. The prior production version is preserved by the GitHub tag `zubrex-evergreen-pre-december-2026`. See `docs/december-2026.md` for the date window, verification and fallback procedure. Run `node scripts/check-december.cjs` for the motion and calendar checks.
