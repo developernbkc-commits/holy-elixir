@@ -96,7 +96,15 @@ if poster_url:
     </div></section>'''
 else:
     hero = (PROJECT / 'templates' / hero_name).read_text(encoding='utf-8').strip()
-home = hero + '\n' + (PROJECT / 'templates' / 'signature-home.html').read_text(encoding='utf-8').strip()
+december_effects = ''
+december_script = ''
+december_edition = ''
+if not seasonal:
+    hero = hero.replace('<div class="zubrex-product__stage">', '<div class="zubrex-product__stage"><div class="december-hero-decoration" data-december aria-hidden="true" hidden></div>', 1)
+    december_edition = (PROJECT / 'templates' / 'december-edition.html').read_text(encoding='utf-8').strip()
+    december_effects = (PROJECT / 'templates' / 'december-effects.html').read_text(encoding='utf-8').strip()
+    december_script = '<script src="december.js" defer></script>'
+home = hero + '\n' + december_edition + '\n' + (PROJECT / 'templates' / 'signature-home.html').read_text(encoding='utf-8').strip()
 home_title = 'Happy Diwali from Zubrex | Holy Elixir' if seasonal else 'Zubrex Black Drink | Holy Elixir'
 home_description = ('Explore Zubrex Black Drink, thoughtful serving moments and hospitality from Holy Elixir.' if seasonal else
                     'Discover Zubrex Black Drink: a distinctive non-carbonated water-based beverage in a signature black-and-gold 500 ml pack. A considered way to serve, share and savour the moment.')
@@ -161,6 +169,8 @@ for file,page in PAGES.items():
     theme_styles = '<link rel="stylesheet" href="diwali.css"><link rel="stylesheet" href="festival-surfaces.css">' if seasonal else '<link rel="stylesheet" href="product-surfaces.css">'
     if not seasonal and file == 'index.html':
         theme_styles += '<link rel="stylesheet" href="product-hero.css">'
+    if not seasonal:
+        theme_styles += '<link rel="stylesheet" href="december.css">'
     body_class = 'signature-site theme-diwali' if seasonal else 'signature-site theme-product'
     theme_color = '#291323' if seasonal else '#fffefa'
     social_image = {'black-drink.html':'campaign/black-drink-studio-pack-1440.webp', 'hospitality.html':'lifestyle-v2/hospitality-editorial-1440.webp'}.get(file, 'lifestyle-v2/joyful-dining-editorial-1440.webp')
@@ -172,8 +182,8 @@ for file,page in PAGES.items():
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])}</title><meta name="description" content="{escape(page['description'])}"><meta name="theme-color" content="{theme_color}">{robots}<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon-zubrex-32.png" type="image/png" sizes="32x32"><link rel="icon" href="assets/favicon-zubrex.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="premium.css"><link rel="stylesheet" href="refinements.css"><link rel="stylesheet" href="signature.css">{theme_styles}<link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><meta property="og:title" content="{escape(page['title'])}"><meta property="og:description" content="{escape(page['description'])}"><meta property="og:type" content="website"><meta property="og:image" content="https://holy-elixir.com/assets/images/{social_image}"></head>
 <body id="top" class="{body_class}"><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="Zubrex by Holy Elixir home"><span class="brand-symbol"><img src="assets/images/logo.webp" alt="Zubrex" width="440" height="293"></span><span class="brand-sub">BY HOLY ELIXIR</span></a><nav class="main-nav" aria-label="Main navigation">{nav(file)}</nav><div class="header-actions"><button class="search-toggle" type="button" hidden aria-label="Search the website"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><a class="header-cta" href="contact.html">Enquire <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu <span aria-hidden="true">☰</span></button></div></div></header>
-<main id="main-content" tabindex="-1">{breadcrumb}{page['body']}</main>{footer()}{pack_dialog}
-<dialog class="search-dialog" id="site-search" aria-labelledby="search-title"><form method="dialog"><button class="dialog-close" aria-label="Close search">Close ×</button></form><p class="eyebrow">Explore Zubrex</p><h2 id="search-title">What are you looking for?</h2><label class="sr-only" for="site-query">Search pages</label><input type="search" id="site-query" placeholder="Try Black Drink, serving or trade…" autocomplete="off"><p class="search-count" role="status"></p><div class="search-results"></div></dialog><script src="assets/page-index.js" defer></script><script src="script.js" defer></script></body></html>'''
+<main id="main-content" tabindex="-1">{breadcrumb}{page['body']}</main>{footer()}{pack_dialog}{december_effects}
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title"><form method="dialog"><button class="dialog-close" aria-label="Close search">Close ×</button></form><p class="eyebrow">Explore Zubrex</p><h2 id="search-title">What are you looking for?</h2><label class="sr-only" for="site-query">Search pages</label><input type="search" id="site-query" placeholder="Try Black Drink, serving or trade…" autocomplete="off"><p class="search-count" role="status"></p><div class="search-results"></div></dialog><script src="assets/page-index.js" defer></script><script src="script.js" defer></script>{december_script}</body></html>'''
     html = html.replace('><', '>\n<')
     (ROOT/file).write_text(html,encoding='utf-8')
 
